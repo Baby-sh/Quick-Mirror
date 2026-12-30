@@ -1,0 +1,17 @@
+{
+  "name": "Baby_sh VRChat packages",
+  "id": "io.github.baby-sh.vpm",
+  "url": "https://baby-sh.github.io/Quick-Mirror/index.json",
+  "author": {
+    "name": "Baby_sh",
+    "url": "https://github.com/Baby-sh"
+  },
+  "description": "Free Unity tools for VRChat creators",
+  "infoLink": {
+    "url": "https://github.com/Baby-sh/Quick-Mirror",
+    "text": "GitHub"
+  },
+  "bannerUrl": "Eye_Banner.png",
+  "githubRepos": [],
+  "packages": []
+}

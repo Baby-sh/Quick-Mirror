@@ -1,0 +1,13 @@
+/.builder/
+/dist/
+/preview.html
+/releases.json
+*.unitypackage
+*.dll
+*.pdb
+*.zip
+*.cs
+.env*
+__pycache__/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ listingInfo.Name | html.escape }}</title>
+  <meta name="description" content="{{ listingInfo.Description | html.escape }}">
+  <link rel="icon" href="./icon.png">
+  <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <img class="banner" src="./Eye_Banner.png" width="3000" height="1000" fetchpriority="high" alt="">
+    <div class="profile">
+      <img class="logo" src="./icon.png" width="96" height="96" alt="">
+      <div>
+        <h1><a href="{{ listingInfo.Author.Url | html.escape }}">{{ listingInfo.Author.Name | html.escape }}</a></h1>
+        <p>{{ listingInfo.Description | html.escape }}</p>
+      </div>
+      <a id="add" href="#guide">Add to VCC</a>
+    </div>
+  </header>
+  <main aria-label="VRChat packages">
+    <input hidden type="search" id="search" aria-label="Search packages" placeholder="Search packages">
+    {{ for package in packages }}
+    <article>
+      <div class="heading">
+        <h2>{{ if package.DisplayName }}{{ package.DisplayName | html.escape }}{{ else }}{{ package.Name | html.escape }}{{ end }}</h2>
+        <span>v{{ package.Version | html.escape }}</span>
+      </div>
+      {{ if package.Description }}<p>{{ package.Description | html.escape }}</p>{{ end }}
+      <div class="options">
+        <details>
+          <summary>Package details</summary>
+          <dl>
+            <dt>Package ID</dt><dd><code>{{ package.Name | html.escape }}</code></dd>
+            {{ if package.Author.Name }}<dt>Creator</dt><dd>{{ package.Author.Name | html.escape }}</dd>{{ end }}
+            {{ if package.Type != "Any" }}<dt>Project</dt><dd>{{ package.Type | html.escape }}</dd>{{ end }}
+            {{ if package.License }}<dt>License</dt><dd>{{ package.License | html.escape }}</dd>{{ end }}
+            {{ for dep in package.Dependencies }}
+            <dt>Requires</dt><dd><code>{{ dep.Name | html.escape }} {{ dep.Version | html.escape }}</code></dd>
+            {{ end }}
+          </dl>
+        </details>
+        <a href="{{ package.ZipUrl | html.escape }}" aria-label="Download {{ package.Name | html.escape }} ZIP">Download ZIP</a>
+      </div>
+    </article>
+    {{ else }}
+    <article>
+      <div class="heading"><h2>Quick Mirror</h2><span>Coming soon</span></div>
+      <p>Move or rotate either object to mirror its partner in the Unity Editor.</p>
+    </article>
+    {{ end }}
+    <p id="empty" role="status" hidden>No matching packages.</p>
+    <button id="more" type="button" hidden>Show more</button>
+    <div class="options installation">
+      <details id="guide">
+        <summary>How to install</summary>
+        <ol>
+          <li>Close Unity. Choose <strong>Add to VCC</strong> and confirm the repository in VRChat Creator Companion.</li>
+          <li>Open <strong>Projects</strong>, choose <strong>Manage Project</strong> and add the package you want.</li>
+          <li>Reopen your project in Unity.</li>
+        </ol>
+        <p>If VCC doesn’t open, go to <strong>Settings</strong>, then <strong>Packages</strong>. Choose <strong>Add Repository</strong> and paste this URL:</p>
+        <code id="feed" tabindex="0">{{ listingInfo.Url | html.escape }}</code>
+        <a href="https://vcc.docs.vrchat.com/guides/community-repositories">VCC documentation</a>
+      </details>
+      <button type="button" id="copy" hidden>Copy repository URL</button>
+      <span role="status" id="feedback"></span>
+    </div>
+  </main>
+  <footer>
+    <span>© {{ listingInfo.Author.Name | html.escape }}</span>
+    <a href="{{ listingInfo.InfoLink.Url | html.escape }}">GitHub</a>
+    <a href="./index.json">Listing JSON</a>
+  </footer>
+</body>
+</html>
