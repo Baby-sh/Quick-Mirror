@@ -13,7 +13,7 @@
   --line: #405078;
   --accent: #00eaff;
   color-scheme: dark;
-  background: var(--paper);
+  background: #0e0e0e;
   color: var(--ink);
   font: 500 16px/1.55 Manrope, "Segoe UI", sans-serif;
 }
